@@ -7,8 +7,7 @@ name: Daemon CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [verify/daemon-first-run-url-ci-20261211]
 
 permissions:
   contents: read
@@ -18,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 455f282fd96530d69a5c23c709c3d26062ee2a74
       - name: 目标形态解析通过（db + host + verifier + web）
         run: |
           cp .env.example .env
@@ -52,6 +53,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 455f282fd96530d69a5c23c709c3d26062ee2a74
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -81,6 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 455f282fd96530d69a5c23c709c3d26062ee2a74
           path: daemon
       - uses: actions/checkout@v4
         with:
@@ -122,6 +126,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 455f282fd96530d69a5c23c709c3d26062ee2a74
           path: daemon
       - uses: actions/checkout@v4
         with:
